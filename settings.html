@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WixSideRP</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="./"><img src="logo.png" alt="WixSideRP"></a>
+  <nav>
+    <a href="guide.html"><span class="uk">Інструкція</span><span class="en">Guide</span></a>
+    <a href="./"><span class="uk">Головна</span><span class="en">Home</span></a>
+    <a href="partners.html"><span class="uk">Партнерство</span><span class="en">Partnership</span></a>
+    <a class="active" href="settings.html"><span class="uk">Налаштування</span><span class="en">Settings</span></a>
+  </nav>
+
+  <div class="lang">
+    <input type="radio" name="lang" id="uk" checked><label for="uk">Українська</label>
+    <input type="radio" name="lang" id="en"><label for="en">English</label>
+  </div>
+</header>
+
+<main>
+  <h2><span class="uk">Чи потягне твій ПК?</span><span class="en">Can your PC run it?</span></h2>
+  <div class="panel">
+    <label class="row"><span class="uk">Процесор</span><span class="en">Processor</span><select id="cpu"><option value="1">Intel i3 / Ryzen 3</option><option value="2" selected>Intel i5 / Ryzen 5</option><option value="3">Intel i7 / Ryzen 7+</option></select></label>
+    <label class="row"><span class="uk">Відеокарта</span><span class="en">Graphics card</span><select id="gpu"><option value="0">Intel HD / iGPU</option><option value="1">GTX 750 Ti</option><option value="2">GTX 1050 Ti / 1650</option><option value="3" selected>GTX 1060 / RX 580</option><option value="4">RTX 2060 / 3050</option><option value="5">RTX 3060+ / RX 6600+</option></select></label>
+    <label class="row"><span class="uk">Оперативна пам’ять</span><span class="en">RAM</span><select id="ram"><option value="0">4 GB</option><option value="1">8 GB</option><option value="2" selected>16 GB</option><option value="3">32 GB</option></select></label>
+    <label class="row"><span class="uk">Диск</span><span class="en">Drive</span><select id="disk"><option value="0">HDD</option><option value="1" selected>SSD</option></select></label>
+    <label class="row"><span class="uk">Роздільна здатність</span><span class="en">Resolution</span><select id="res"><option value="-1">1280×720</option><option value="0" selected>1920×1080</option><option value="1">2560×1440</option><option value="3">3840×2160</option></select></label>
+    <label class="row"><span class="uk">Графіка</span><span class="en">Graphics</span><select id="gfx"><option value="-1">Low</option><option value="0" selected>Medium</option><option value="1">High</option></select></label>
+  </div>
+  <div class="result" id="result" aria-live="polite"></div>
+  <h3><span class="uk">Вигляд сайту</span><span class="en">Site appearance</span></h3>
+  <div class="panel">
+    <label class="row"><span class="uk">Розмір тексту</span><span class="en">Text size</span><select id="size"><option value="normal" selected>Aa</option><option value="big">AA+</option></select></label>
+    <label class="row"><span class="uk">Фон</span><span class="en">Background</span><select id="bg"><option value="red" selected>Red</option><option value="dark">Dark</option></select></label>
+  </div>
+  <button type="button" id="reset"><span class="uk">Скинути</span><span class="en">Reset</span></button>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
