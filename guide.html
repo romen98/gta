@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WixSideRP</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="./"><img src="logo.png" alt="WixSideRP"></a>
+  <nav>
+    <a class="active" href="guide.html"><span class="uk">Інструкція</span><span class="en">Guide</span></a>
+    <a href="./"><span class="uk">Головна</span><span class="en">Home</span></a>
+    <a href="partners.html"><span class="uk">Партнерство</span><span class="en">Partnership</span></a>
+    <a href="settings.html"><span class="uk">Налаштування</span><span class="en">Settings</span></a>
+  </nav>
+
+  <div class="lang">
+    <input type="radio" name="lang" id="uk" checked><label for="uk">Українська</label>
+    <input type="radio" name="lang" id="en"><label for="en">English</label>
+  </div>
+</header>
+
+<main>
+  <h2><span class="uk">Як почати грати</span><span class="en">How to start playing</span></h2>
+  <div class="steps">
+    <div class="step"><p><span class="uk">Крок 1. Отримай GTA 5</span><span class="en">Step 1. Get GTA 5</span></p><button type="button" class="done"><span class="uk">Виконав</span><span class="en">Done</span></button></div>
+    <div class="step"><p><span class="uk">Крок 2. Скачай лаунчер</span><span class="en">Step 2. Download the launcher</span></p><button type="button" class="done"><span class="uk">Виконав</span><span class="en">Done</span></button></div>
+    <div class="step"><p><span class="uk">Крок 3. Зареєструйся або увійди в акаунт у лаунчері</span><span class="en">Step 3. Sign up or log in in the launcher</span></p><button type="button" class="done"><span class="uk">Виконав</span><span class="en">Done</span></button></div>
+    <div class="step"><p><span class="uk">Крок 4. Натисни «Грати»</span><span class="en">Step 4. Press “Play”</span></p><button type="button" class="done"><span class="uk">Виконав</span><span class="en">Done</span></button></div>
+  </div>
+  <div id="ingame" hidden>
+    <h3><span class="uk">Ти у грі!</span><span class="en">You are in the game!</span></h3>
+    <button type="button" id="again"><span class="uk">У мене не вийшло</span><span class="en">It did not work</span></button>
+  </div>
+  <p class="lead"><span class="uk">Якщо у вас проблема із запуском, напишіть нам на пошту:</span><span class="en">If you have trouble launching the game, email us:</span></p>
+  <a class="mail" href="mailto:support@wixsiderp.fun">support@wixsiderp.fun</a>
+</main>
+
+<script src="script.js"></script>
+<script>
+const steps = document.querySelectorAll('.step');
+const ingame = document.getElementById('ingame');
+document.querySelectorAll('.done').forEach(b => b.onclick = () => {
+  b.parentElement.hidden = true;
+  ingame.hidden = [...steps].some(s => !s.hidden);
+});
+document.getElementById('again').onclick = () => {
+  steps.forEach(s => s.hidden = false);
+  ingame.hidden = true;
+};
+</script>
+</body>
+</html>
